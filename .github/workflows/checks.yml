@@ -69,5 +69,5 @@ jobs:
         run: '"${RUNNER_TEMP}/bin/gitleaks" git --redact --verbose .'
       - name: Check the workflow files
         run: |
-          uvx actionlint-py@1.7.12.25
+          uvx --from actionlint-py@1.7.12.25 actionlint
           uvx zizmor@1.33.1 --offline .github/workflows
