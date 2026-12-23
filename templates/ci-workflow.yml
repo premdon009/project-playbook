@@ -1,0 +1,40 @@
+# Copy to .github/workflows/ci.yml and replace the parts in <angle brackets>.
+# The SHAs below were current on 2026-12-23. Let an update bot raise them.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1" # weekly, so new advisories are found without a commit
+
+# Read-only by default. A job that needs more asks for it itself.
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The same script that people run on their own machine.
+      - run: <./scripts/check>
+
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # a secret scan needs the whole history
+      - run: <secret scan>
+      - run: <vulnerability scan, which must fail if it can't reach its database>
