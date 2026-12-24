@@ -17,6 +17,9 @@ Data outlives the code that wrote it.
 - [ ] **DATA-05** · must · all · Back up data that can't be rebuilt, and restore it on a schedule to prove it works.
   - Why: An untested backup is a hope.
   - Source: [NIST SP 800-34](https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final)
+- [ ] **DATA-16** · must · data, desktop, cli, web · Move, copy, restore or replace a database file together with its side files, such as a write-ahead log, or close it cleanly first.
+  - Why: After a crash the newest rows are only in the side file, and an old side file can damage a restored database.
+  - Source: [How to corrupt an SQLite database](https://www.sqlite.org/howtocorrupt.html)
 - [ ] **DATA-06** · must · data, web, api · Correct released records with an amendment. Never edit them in place.
   - Why: People already acted on the earlier version.
   - Source: field experience
@@ -44,6 +47,9 @@ Data outlives the code that wrote it.
 - [ ] **DATA-14** · should · all · Decide how long each kind of data is kept, and delete it automatically after that.
   - Why: Old data is all risk and no value.
   - Source: [OWASP user privacy](https://cheatsheetseries.owasp.org/cheatsheets/User_Privacy_Protection_Cheat_Sheet.html)
+- [ ] **DATA-17** · should · data · When you reload data, load and check the new copy before you drop the old one.
+  - Why: A failed file otherwise leaves you with neither.
+  - Source: field experience
 - [ ] **DATA-15** · later · web, api, data · Chain audit rows by hash and ship a command that verifies the chain.
   - Why: Edits to the trail become visible.
   - Source: [OWASP logging](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)

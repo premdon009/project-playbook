@@ -32,6 +32,12 @@ Measure, change one thing, measure again.
 - [ ] **PERF-10** · should · cli · Limit start-up time in a test.
   - Why: One heavy import makes every command slow.
   - Source: field experience
+- [ ] **PERF-13** · should · data, web, api · Write rows in bulk, not one statement per row.
+  - Why: The cost per statement is small in a test and rules the run with real data.
+  - Source: field experience
+- [ ] **PERF-14** · should · all · When a benchmark says "slower", run the old and the new code in turns on the same machine before you look for the cause.
+  - Why: The saved baseline comes from another day, and the machine may be what changed.
+  - Source: field experience
 - [ ] **PERF-11** · later · all · Record timings of real runs, by step.
   - Why: Slow drift shows before anybody complains.
   - Source: field experience

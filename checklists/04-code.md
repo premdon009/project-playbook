@@ -38,6 +38,12 @@ Code that says what it means and fails where the mistake is.
 - [ ] **CODE-12** · should · all · Before adopting a lint rule, run it on the code and read the findings.
   - Why: A rule that is mostly noise trains people to add exemptions.
   - Source: field experience
+- [ ] **CODE-14** · should · all · Find your own settings and schema files from a fixed place, never from the folder the user happens to be in, and stop if one is missing.
+  - Why: The program otherwise runs without its rules and still reports success.
+  - Source: field experience
+- [ ] **CODE-15** · should · all · Let automatic clean-up delete only files whose names your program writes, and skip one that is in use.
+  - Why: A loose pattern deletes somebody else's file, and one locked file stops the whole clean-up.
+  - Source: field experience
 - [ ] **CODE-13** · later · all · Make unusual states impossible to express: enums and small types instead of loose text.
   - Why: The compiler or type checker then does the checking.
   - Source: field experience

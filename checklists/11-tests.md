@@ -41,6 +41,9 @@ A test that can't fail is documentation at best.
 - [ ] **TEST-13** · should · all · Generate fixtures from a script with a fixed seed.
   - Why: Anyone can rebuild or extend them.
   - Source: field experience
+- [ ] **TEST-15** · should · cli, api · Test that each option changes the result, not only that it is accepted.
+  - Why: An option can be read, documented and then ignored without any error.
+  - Source: field experience
 - [ ] **TEST-14** · later · all · Break the code on purpose now and then to see whether a test fails.
   - Why: Coverage shows what ran, not what was checked.
   - Source: field experience
